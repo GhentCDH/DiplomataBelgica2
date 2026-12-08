@@ -197,6 +197,7 @@ import charterRepository from "@/repositories/CharterRepository";
 import {useSearchSyntax} from "@/composables/useSearchSyntax";
 import {useUrlGenerator} from "@/composables/useUrlGenerator.ts";
 import {createSchema} from '@/components/Charter/CharterSearchAppForm.ts'
+import {charterDefaultTableState, charterSortOptions} from '@/components/Charter/CharterSearchSort.ts'
 
 import {
     actorRoleFilter,
@@ -297,12 +298,7 @@ const {
     defaultFilterModel: {
         dating_scholary_preferential: true,
     },
-    defaultTableState: {
-        orderBy: 'date_sort',
-        orderAsc: false,
-        rowsPerPage: 25,
-        currentPage: 1,
-    },
+    defaultTableState: charterDefaultTableState,
     validators: initialValidators,
     // order by relevance while the plain search box (filters[q]) is used
     relevanceSort: {filter: 'q'},
@@ -324,13 +320,7 @@ const {
 const searchBoxPt = {group: 'input-group', searchButton: 'btn btn-primary', clearButton: 'btn btn-outline-primary'}
 
 // orders offered next to the pagination; relevance only while the plain search box is used
-const sortOptions = computed<SortOption[]>(() => [
-    ...(filterState.value?.q ? [{label: t('charters.search.sort.relevance'), orderBy: '_score', orderAsc: false}] : []),
-    {label: t('charters.search.sort.dateDesc'), orderBy: 'date_sort', orderAsc: false},
-    {label: t('charters.search.sort.dateAsc'), orderBy: 'date_sort', orderAsc: true},
-    {label: t('charters.search.sort.idAsc'), orderBy: 'id', orderAsc: true},
-    {label: t('charters.search.sort.idDesc'), orderBy: 'id', orderAsc: false},
-])
+const sortOptions = computed<SortOption[]>(() => charterSortOptions(t, !!filterState.value?.q))
 
 // --- map: a pure extension on top of the search app ---
 
