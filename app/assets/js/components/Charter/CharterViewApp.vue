@@ -210,6 +210,7 @@ import {
 import {useI18n} from "vue-i18n";
 import {useUrlGenerator} from "@/composables/useUrlGenerator.ts";
 import {localizeUrl} from "@/composables/useLocaleSwitch";
+import {iiifThumbnailUrl} from "@/composables/iiifImage";
 
 const { t, locale } = useI18n();
 
@@ -300,22 +301,8 @@ function urlGeneratorIdName(route: string, filter: string, defaults = {}) {
     return (value: any) => `${getRoute(route)}?${qs.stringify({filters: {...defaults, [filter]: value.id}})}`;
 }
 
-function removeExtension(filename: string) {
-    return filename.substring(0, filename.lastIndexOf('.')) || filename
-}
-
-function filenameCheck(filename: string) {
-    return removeExtension(filename).replace('/', ':').replace('[^\d:-]', '')
-}
-
-function formatImageUrl(url: string) {
-    const prefix = 'https://iiif.ghentcdh.ugent.be/iiif/images/dibe:'
-    const suffix = '/full/256,/0/default.jpg'
-    return prefix + filenameCheck(removeExtension(url)) + suffix
-}
-
 function getImageUrl(values: any[]) {
-    return values.map(item => formatImageUrl(item.image_file))
+    return values.map(item => iiifThumbnailUrl(item.image_file))
 }
 
 function updateTitle(id: number) {
