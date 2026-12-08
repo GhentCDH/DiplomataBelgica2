@@ -8,16 +8,20 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class DefaultController extends AbstractController
 {
+    /**
+     * The site opens in French: the charter summaries are only available in French. The default locale stays
+     * English, the source language of the Twig translations.
+     */
     #[Route(path: '/', name: 'default', methods: ['GET'])]
     public function index(Request $request): Response
     {
-        return $this->redirectToRoute("colophon");
+        return $this->redirectToRoute("about", ['_locale' => 'fr']);
     }
 
     #[Route(path: '/{_locale}/', name: 'default_locale', methods: ['GET'])]
     public function index_locale(Request $request): Response
     {
-        return $this->redirectToRoute("colophon");
+        return $this->redirectToRoute("about");
     }
 
     #[Route(path: '/{_locale}/about', name: 'about', methods: ['GET'])]
