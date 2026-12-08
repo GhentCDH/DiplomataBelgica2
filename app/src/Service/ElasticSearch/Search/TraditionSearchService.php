@@ -61,6 +61,24 @@ class TraditionSearchService extends AbstractSearchService
         return $searchFilters;
     }
 
+    /**
+     * Labels of the tradition type filter options, per locale. The type is a keyword in the index, so the
+     * options are labelled here; keep them in line with tradition.type.* in assets/js/locales.
+     */
+    private const TRADITION_TYPE_LABELS = [
+        'en' => ['original' => 'Original', 'copy' => 'Separate copy', 'manuscript' => 'Manuscript'],
+        'fr' => ['original' => 'Original', 'copy' => 'Copie séparée', 'manuscript' => 'Manuscrit'],
+    ];
+
+    protected function parseAggregationResult(array $arrAggData, array $aggConfig, array $arrFilterValues = []): mixed
+    {
+        if (($aggConfig['name'] ?? null) === 'tradition_type') {
+            $aggConfig['mapLabel'] = self::TRADITION_TYPE_LABELS[$this->getLocale()] ?? self::TRADITION_TYPE_LABELS['en'];
+        }
+
+        return parent::parseAggregationResult($arrAggData, $aggConfig, $arrFilterValues);
+    }
+
     protected function initAggregationConfig(): array {
 
         $aggregationFilters = [
