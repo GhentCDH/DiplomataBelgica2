@@ -85,6 +85,7 @@ import {type Context, useSearchContext} from "@ghentcdh/vue-search-kit";
 import Widget from "@/components/Sidebar/Widget.vue";
 import {useI18n} from "vue-i18n";
 import {localizeUrl} from "@/composables/useLocaleSwitch";
+import {iiifThumbnailUrl} from "@/composables/iiifImage";
 
 import {useUrlGenerator} from "@/composables/useUrlGenerator.ts";
 import {parseTraditionKey, replaceTraditionInPath, traditionKeyFromPath} from "@/composables/useTraditionKey";
@@ -111,23 +112,7 @@ getTradition(traditionKeyFromPath(window.location.pathname));
 const tradition = computed(() => data.value.tradition)
 
 function getImageUrl(values) {
-    return values.map( item => formatImageUrl(item.image_file ))
-}
-
-function formatImageUrl(url: string) {
-    var prefix = 'https://iiif.ghentcdh.ugent.be/iiif/images/dibe:';
-    var suffix= '/full/256,/0/default.jpg'
-
-    return prefix + filenameCheck(removeExtension(url)) + suffix;
-}
-
-function removeExtension(filename: string) {
-    return filename.substring(0, filename.lastIndexOf('.')) || filename;
-}
-function filenameCheck(filename: string) {
-    let name = removeExtension(filename).replace('/',':');
-
-    return name.replace('[^\d:-]','');
+    return values.map(item => iiifThumbnailUrl(item.image_file))
 }
 
 function updateTitle(id: string) {
