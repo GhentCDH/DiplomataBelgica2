@@ -360,6 +360,10 @@ abstract class AbstractSearchService extends AbstractService implements SearchSe
             if ($aggConfig['mapLabel'] ?? null ) {
                 $item['name'] = $label = $aggConfig['mapLabel'][$label] ?? $item['name'];
             }
+            // no name (a gap in the data): leave the option out, unless it is an active filter value
+            if (trim((string) $label) === '' && !$item['active']) {
+                continue;
+            }
 
             if ($item['active']) {
                 $must[] = $item;
