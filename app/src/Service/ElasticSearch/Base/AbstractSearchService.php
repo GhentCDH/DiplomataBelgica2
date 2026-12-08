@@ -1161,9 +1161,12 @@ abstract class AbstractSearchService extends AbstractService implements SearchSe
             $filterType = $filterConfig[$filterName]['type'] ?? false;
             switch ($filterType) {
                 case self::FILTER_TEXT:
-                case self::FILTER_QUERYSTRING:
-                    $field = $filterValue['field'] ?? $filterName;
                     $highlights['fields'][$filterName] = new \stdClass();
+                    break;
+                case self::FILTER_QUERYSTRING:
+                    // highlight the searched field, with the filter's highlight options if any
+                    $field = $filterConfig[$filterName]['field'] ?? $filterName;
+                    $highlights['fields'][$field] = ($filterConfig[$filterName]['highlight'] ?? []) ?: new \stdClass();
                     break;
                 case self::FILTER_SIMPLE_QUERY:
                     foreach ($filterConfig[$filterName]['fields'] ?? [] as $field => $fieldConfig) {
