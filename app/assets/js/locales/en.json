@@ -75,8 +75,8 @@
           "placeholder": "Search in full text"
         },
         "images": {
-          "help": "Select this box if your search should only comprise records containing images of the documents. DiBe Images can be viewed in separate pop-up windows. Use Ctrl/⌘ + or Ctrl/⌘ - (or Ctrl and mousewheel) to increase or reduce the size of the image and Ctrl/⌘ 0 to reset it.",
-          "label": "Images available"
+          "help": "Select this box to only show charters for which DiBe provides images of the document. Images available elsewhere on the web are not taken into account. DiBe Images can be viewed in separate pop-up windows. Use Ctrl/⌘ + or Ctrl/⌘ - (or Ctrl and mousewheel) to increase or reduce the size of the image and Ctrl/⌘ 0 to reset it.",
+          "label": "DiBe Images available"
         },
         "language": {
           "help": "The language in which the (original) charter text is written. Enter one or select one or more options.",

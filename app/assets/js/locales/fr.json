@@ -75,8 +75,8 @@
           "placeholder": "Recherche dans le texte complet"
         },
         "images": {
-          "help": "Cochez cette case d'option a pour résultat de ne sélectionner que les documents pour lesquels une image est disponible. Ces images peuvent être visionnées dans une fenêtre locale. Utilisez les combinaisons de touche Ctrl + or Ctrl- (ou Ctrl et la molette centrale de la souris)  pour réduire ou augmenter la taille de l'image.",
-          "label": "Images disponibles"
+          "help": "Cochez cette case pour ne sélectionner que les chartes pour lesquelles DiBe propose une ou plusieurs images. Les images disponibles ailleurs sur le web ne sont pas prises en compte. Ces images peuvent être visionnées dans une fenêtre locale. Utilisez les combinaisons de touche Ctrl + or Ctrl- (ou Ctrl et la molette centrale de la souris)  pour réduire ou augmenter la taille de l'image.",
+          "label": "Image(s) DiBe disponibles"
         },
         "language": {
           "help": "Langue dans laquelle est écrite la charte (original). Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante.",
