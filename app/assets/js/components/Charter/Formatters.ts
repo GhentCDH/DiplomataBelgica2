@@ -86,6 +86,17 @@ export function formatCodex(codex: any, type: string, createTraditionUrl: Tradit
     return line ? (codex.id ? { text: line, link: createTraditionUrl(type, codex.id), links } : { text: line, links }) : null
 }
 
+/**
+ * The separate (loose) copies of a charter. Copies inside a manuscript (loose = false) are the charter's entry
+ * in that manuscript, already listed with the manuscripts, and have no tradition page of their own.
+ */
+export function formatSeparateCopies(copies: any[] | null | undefined, createTraditionUrl: TraditionUrlGenerator) {
+    return (copies ?? [])
+        .filter((copy) => !!copy.loose)
+        .map((copy) => formatCodex(copy, 'copy', createTraditionUrl))
+        .filter(Boolean)
+}
+
 export function formatEdition(edition: any) {
     const parts: any[] = [], links: any[] = []
     if (edition.edition?.names_editors) {

@@ -68,7 +68,7 @@
                 </div>
 
                 <div v-if="copies.length" class="mbottom-small">
-                    <h3>{{ t('label.copies') }}</h3>
+                    <h3>{{ t('label.copies', copies.length) }}</h3>
                     <ul>
                         <li v-for="copy in copies" :key="copy.id">
                             <a target="_blank" v-if="copy.link" :href="copy.link">{{ copy.text }}</a>
@@ -201,6 +201,7 @@ import {
     formatSource,
     formatDatations,
     formatCodex,
+    formatSeparateCopies,
     formatEdition,
     formatOriginal,
     formatSecondaryLiterature,
@@ -256,7 +257,7 @@ const isOriginal = computed(() => {
 
 const originals = computed(() => charter.value.originals.map(o => formatOriginal(o, createTraditionUrl)).filter(Boolean));
 const codexes = computed(() => charter.value.codexes.map(c => formatCodex(c, 'manuscript', createTraditionUrl)).filter(Boolean));
-const copies = computed(() => charter.value.copies.map(c => formatCodex(c, 'copy', createTraditionUrl)).filter(Boolean));
+const copies = computed(() => formatSeparateCopies(charter.value.copies, createTraditionUrl));
 const editionsFormatted = computed(() => charter.value.edition_indications.map(formatEdition).filter(Boolean));
 const secondaryLiteratureFormatted = computed(() => charter.value.secondary_literature_indications.map(formatSecondaryLiterature).filter(Boolean));
 
