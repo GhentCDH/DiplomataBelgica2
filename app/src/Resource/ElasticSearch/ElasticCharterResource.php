@@ -18,6 +18,32 @@ class ElasticCharterResource extends ElasticBaseResource implements ResourceInte
     /** locales of the localized name columns (name_nl, name_fr, name_en) */
     private const NAME_LOCALES = ['nl', 'fr', 'en'];
 
+    /**
+     * Images of a charter: the DiBe images and the external image links of all its originals, manuscripts
+     * and copies. has_images (the "DiBe images available" filter) only counts DiBe images; the external
+     * links are kept in imageUrls.
+     *
+     * @param iterable[] $itemLists lists of originals, codexes and copies, each item with images and imageUrls
+     */
+    public static function imageFields(array $itemLists): array
+    {
+        $images = collect();
+        $imageUrls = collect();
+        foreach ($itemLists as $items) {
+            foreach ($items as $item) {
+                $images = $images->merge($item['images']);
+                $imageUrls = $imageUrls->merge($item['imageUrls']);
+            }
+        }
+
+        return [
+            'images' => $images->values()->all(),
+            'imageUrls' => $imageUrls->values()->all(),
+            'has_images' => self::boolean($images->isNotEmpty()),
+            'image_count' => $images->count(),
+        ];
+    }
+
     public function toArray($request = null): array
     {
         /** @var Charter $charter */
@@ -84,23 +110,7 @@ class ElasticCharterResource extends ElasticBaseResource implements ResourceInte
         
         // collect the images and image links of all originals, manuscripts and copies
         // (each item also keeps its own imageUrls, shown next to it on the charter page)
-        $images = collect();
-        $imageUrls = collect();
-        foreach ([$ret['originals'], $ret['codexes'], $ret['copies']] as $items) {
-            foreach ($items as $value) {
-                $images = $images->merge($value['images']);
-                $imageUrls = $imageUrls->merge($value['imageUrls']);
-            }
-        }
-        $ret['images'] = $images->values()->all();
-        $ret['imageUrls'] = $imageUrls->values()->all();
-
-        $ret['has_images'] = self::boolean( (
-            (count($ret['images']) > 0)
-            || (count($ret['imageUrls']) > 0)
-        ) ? 1 : 0 );
-
-        $ret['image_count'] = count($ret['images']);
+        $ret = array_merge($ret, self::imageFields([$ret['originals'], $ret['codexes'], $ret['copies']]));
 
         $ret['search_text'] = self::searchText($charter);
 
