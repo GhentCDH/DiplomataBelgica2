@@ -62,10 +62,12 @@ class CharterSearchService extends AbstractSearchService
                 ],
             ],
 
+            // DiBe search syntax on the charter text only; search_text.full_text maps v/j to u/i like the texts
             'fulltext' => [
                 'type' => self::FILTER_QUERYSTRING,
                 'aggregationFilter' => false, // filter can be applied before aggregations
-                'field' => '*'
+                'field' => 'search_text.full_text',
+                'highlight' => ['fragment_size' => 160, 'number_of_fragments' => 2],
             ],
 
             'summary' => [
