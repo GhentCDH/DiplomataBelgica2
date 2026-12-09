@@ -30,7 +30,7 @@
         "actor_name": {
           "help": "The normalized names of issuers, beneficiaries and/or authors of the actio juridica mentioned in the charter texts. Enter one or select one or more options.",
           "label": "Name",
-          "placeholder": "Select a name"
+          "placeholder": "Start typing a name to see matching options."
         },
         "actor_order": {
           "help": "The religious order to which an actor belonged. Enter one or select one or more options.",
@@ -107,13 +107,13 @@
       "searchSyntaxLink": "About the search syntax"
     },
     "invalidSearchSyntax": "Invalid search syntax",
-    "mapWarning": "The map only shows place-date information. Please refine your search to reduce the result set and include actor places.",
+    "mapWarning": "The map only shows place-date information when mentioned in the charters. Please refine your search to reduce the result set and include actor places.",
     "mapSeveralRoles": "Several roles",
     "placedateCharters": "Placedate Charters",
     "search": {
       "box": {
         "placeholder": "Names, places, words…",
-        "help": "Type ordinary words; all of them must occur. Use \"quotes\" for an exact phrase and a trailing * for words that start with it (e.g. abb*). Accents and the Latin u/v and i/j spellings are ignored."
+        "help": "Type ordinary words; all of them must occur. Use \"quotes\" for an exact phrase and a trailing * for words that start with it (e.g. abb*). Accents and the Latin u/v and i/j spellings are ignored. Please note that summaries contain only information in French."
       },
       "highlight": {
         "full_text": "Text",
@@ -239,7 +239,7 @@
           "placeholder": "Select a manuscript"
         },
         "type": {
-          "help": "The type of tradition: original, copy or manuscript (codex). Select one or more options.",
+          "help": "The type of tradition: original, separate copy or manuscript (codex). Select one or more options.",
           "label": "Type",
           "placeholder": "Select a type"
         },
@@ -264,7 +264,7 @@
   "tradition": {
     "type": {
       "original": "Original",
-      "copy": "Copy",
+      "copy": "Separate copy",
       "manuscript": "Manuscript"
     },
     "manuscriptInfo": {

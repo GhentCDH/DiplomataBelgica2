@@ -23,14 +23,14 @@
           "placeholder": "Faites un choix"
         },
         "actor_institution": {
-          "help": "La liste des toponymes se réfère au lieu où est située une institution (ex.: Gent (S.Pierre), ou à la seigneurie, la principauté ou le diocèse sur lesquels l'(les) intervenant détenait la juridiction à l'époque de la rédaction de la charte (ex.: Flandre-Hainaut). Ce menu déroulant partage avec celui du champ de recherche “Date de lieu” une liste commune de toponymes, aussi certaines requêtes peuvent ne pas retourner de résultat. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante.",
+          "help": "La liste des toponymes se réfère au lieu où est située une institution (ex.: Gand (S.Pierre), ou à la seigneurie, la principauté ou le diocèse sur lesquels l'(les) intervenant détenait la juridiction à l'époque de la rédaction de la charte (ex.: Flandre-Hainaut). Ce menu déroulant partage avec celui du champ de recherche “Date de lieu” une liste commune de toponymes, aussi certaines requêtes peuvent ne pas retourner de résultat. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante.",
           "label": "Institution/juridiction",
           "placeholder": "Faites un choix"
         },
         "actor_name": {
           "help": "Les formes normalisées des noms d'auteurs, bénéficiaires, et/ou disposants mentionnés dans le texte de la charte. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante.",
           "label": "Nom",
-          "placeholder": "Faites un choix"
+          "placeholder": "Commencez à taper un nom pour voir les options correspondantes."
         },
         "actor_order": {
           "help": "L'ordre religieux auquel appartient un intervenant. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante.",
@@ -40,7 +40,7 @@
         "actor_place": {
           "label": "Lieu",
           "placeholder": "Faites un choix",
-          "help": "La liste des toponymes se réfère au lieu où est située une institution (ex.: Gent (S.Pierre), ou à la seigneurie, la principauté ou le diocèse sur lesquels l'(les) intervenant détenait la juridiction à l'époque de la rédaction de la charte (ex.: Flandre-Hainaut). Ce menu déroulant partage avec celui du champ de recherche “Date de lieu” une liste commune de toponymes, aussi certaines requêtes peuvent ne pas retourner de résultat. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante."
+          "help": "La liste des toponymes se réfère au lieu où est située une institution (ex.: Gand (S.Pierre), ou à la seigneurie, la principauté ou le diocèse sur lesquels l'(les) intervenant détenait la juridiction à l'époque de la rédaction de la charte (ex.: Flandre-Hainaut). Ce menu déroulant partage avec celui du champ de recherche “Date de lieu” une liste commune de toponymes, aussi certaines requêtes peuvent ne pas retourner de résultat. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante."
         },
         "actor_principality": {
           "help": "La principauté (royaume, comté, duché, seigneurie) dans laquelle  un intervenant est situé à la date de rédaction de la charte. Les frontières des principautés  étant mouvantes, il est possible qu'un intervenant (personne ou institution) soit situé dans plus d'une principauté au cours du temps. Entrez directement un critère de recherche ou sélectionnez le (les) dans la liste déroulante.",
@@ -107,7 +107,7 @@
       "searchSyntaxLink": "À propos de la syntaxe de recherche"
     },
     "invalidSearchSyntax": "Syntaxe de recherche invalide",
-    "mapWarning": "La carte n'affiche que les dates de lieu. Affinez votre recherche pour réduire le nombre de résultats et afficher aussi les lieux des acteurs.",
+    "mapWarning": "La carte n'affiche que les dates de lieu mentionnées dans les chartes. Affinez votre recherche pour réduire le nombre de résultats et afficher aussi les lieux des acteurs.",
     "mapSeveralRoles": "Plusieurs rôles",
     "placedateCharters": "Chartes datées de ce lieu",
     "search": {
@@ -239,7 +239,7 @@
           "placeholder": "Faites un choix"
         },
         "type": {
-          "help": "Le type de tradition : original, copie ou manuscrit (codex). Sélectionnez une ou plusieurs options.",
+          "help": "Le type de tradition : original, copie séparée ou manuscrit (codex). Sélectionnez une ou plusieurs options.",
           "label": "Type",
           "placeholder": "Faites un choix"
         },
@@ -264,7 +264,7 @@
   "tradition": {
     "type": {
       "original": "Original",
-      "copy": "Copie",
+      "copy": "Copie séparée",
       "manuscript": "Manuscrit"
     },
     "manuscriptInfo": {
